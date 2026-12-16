@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Generated Godot web exports; build these for deployment instead of committing them.
+/releases/
+/future-school.html
+/future-school.js
+/future-school.wasm
+/future-school.pck
+/future-school.audio.worklet.js
+/future-school.audio.position.worklet.js
+/future-school.icon.png
+/future-school.apple-touch-icon.png
+/future-school.png

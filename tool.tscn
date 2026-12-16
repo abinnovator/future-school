@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cvvk7eduva6ih"]
+
+[ext_resource type="Script" uid="uid://dwrkisjs342rt" path="res://tool.gd" id="1_f6vxs"]
+[ext_resource type="PackedScene" uid="uid://bbf5vnf5uo8v1" path="res://school.tscn" id="2_3gk12"]
+
+[node name="Node3D" type="Node3D" unique_id=1050679443]
+script = ExtResource("1_f6vxs")
+panel_scene = ExtResource("2_3gk12")
+radius = 30.0

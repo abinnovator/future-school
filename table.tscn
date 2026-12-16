@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bkod2omsxpnq3"]
+
+[ext_resource type="PackedScene" uid="uid://cjoxo2grxk5y" path="res://assets/futuristic_roundtable.glb" id="1_jd0nb"]
+
+[node name="Node3D" type="Node3D" unique_id=1461118863]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1041452245 instance=ExtResource("1_jd0nb")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.8782753, 0, 2.4913368)

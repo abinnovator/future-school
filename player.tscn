@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/character/character.fbx" id="1_model"]
+[ext_resource type="Script" path="res://school_player.gd" id="2_controller"]
+[ext_resource type="Animation" path="res://assets/character/breathing_idle.res" id="3_idle"]
+[ext_resource type="Animation" path="res://assets/character/mixamo_com.res" id="4_walk"]
+[ext_resource type="Animation" path="res://assets/character/sprint.res" id="5_sprint"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule_player"]
+radius = 0.182
+height = 1.44
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"breathing_idle": ExtResource("3_idle"),
+&"move_front": ExtResource("4_walk"),
+&"sprint": ExtResource("5_sprint")
+}
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("2_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.72, 0)
+shape = SubResource("Capsule_player")
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+position = Vector3(0, 0, 0)
+fov = 82.0
+current = true
+
+[node name="Character" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+visible = false
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Character"]
+libraries/ = SubResource("AnimationLibrary_player")
