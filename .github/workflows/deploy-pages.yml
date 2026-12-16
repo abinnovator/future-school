@@ -39,7 +39,9 @@ jobs:
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --editor --path . --quit
 
       - name: Export web build
-        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --export-release Web releases/index.html
+        run: |
+          mkdir -p releases
+          Godot_v4.7.2-stable_linux.x86_64 --headless --path . --export-release Web releases/index.html
 
       - name: Prepare Pages artifact
         run: touch releases/.nojekyll
